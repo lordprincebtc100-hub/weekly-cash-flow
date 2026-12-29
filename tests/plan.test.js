@@ -15,3 +15,8 @@ test("restore recomputes validated fields", () => {
   assert.throws(() => decode(encode(plan[0], plan[1], [])));
   assert.throws(() => decode(encode(plan[0], plan[1].map(row => row.map(() => "-1")), plan[2])));
 });
+
+test("reopen a plan containing pasted amounts with surrounding spaces", () => {
+  const pasted = plan[1].map(row => row.map(value => " " + value + " "));
+  assert.deepEqual(decode(encode(plan[0], pasted, plan[2])), plan);
+});
