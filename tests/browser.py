@@ -54,6 +54,16 @@ def check(browser, directory):
             page.click("#unpin")
             page.click("#add")
             page.locator("fieldset button").last.click()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.click("#clear")
+            page.locator("#settings input").nth(0).fill("500")
+            page.locator("#settings input").nth(1).fill("400")
+            page.locator("#entries input").nth(1).fill("300")
+            page.locator("#entries input").nth(2).fill("300")
+            page.click(".primary")
+            assert page.inner_text("#result strong") == "0.00"
+            assert "possible reserve gap 200.00" in page.inner_text("#result")
+            assert "Possible pre-receipt low 200.00" in page.inner_text("#result")
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (directory, width)
         if width == 320 and os.getenv("AXE_JS"):

@@ -49,3 +49,24 @@ test("Recovery after a shortfall", () => {
   assert.equal(report[0], "100.00");
   assert.match(report[3], /Week 1.*600.00/);
 });
+
+test("a covered week can still have a possible pre-receipt shortfall", () => {
+  const report = calculate([500, 400], [[300, 300]]);
+  assert.equal(report[0], "0.00");
+  assert.equal(report[2][0][2], "500.00");
+  assert.match(report[2][0][0], /covered at week end/);
+  assert.match(report[2][0][1], /Possible pre-receipt low 200.00.*Possible timing gap 200.00/);
+  assert.match(report[3], /possible reserve gap 200.00.*Week 1/);
+});
+
+test("the timing bound preserves earlier risk after later cash recovery", () => {
+  const report = calculate([100, 100], [[1000, 200], [0, 100]]);
+  assert.equal(report[0], "0.00");
+  assert.match(report[3], /possible reserve gap 200.00.*Week 1/);
+  assert.match(report[2][1][1], /No timing gap/);
+});
+
+test("no possible timing gap when all expenses fit the reserve", () => {
+  const report = calculate([100, 40], [[0, 60], [5, 0]]);
+  assert.match(report[3], /possible reserve gap 0.00.*reserve still covered/);
+});
