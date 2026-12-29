@@ -21,11 +21,21 @@ function field([label, precision], value = "") {
     input.inputMode = precision === "0" ? "numeric" : "decimal";
     input.placeholder = precision === "0" ? "0" : "0.00";
   }
+  if (precision !== "label") {
+    input.required = true;
+    input.maxLength = 30;
+  }
   input.value = value;
   container.append(input);
   return container;
 }
 function dirty() {
+  Array.from(entries.children).forEach((row, i) => {
+    row.querySelector("legend").textContent = "Row " + (i + 1);
+    row
+      .querySelector("button")
+      .setAttribute("aria-label", "Remove row " + (i + 1));
+  });
   result.textContent =
     "Enter your details and select Calculate, or try the example.";
   error.textContent = "";
@@ -39,11 +49,14 @@ function add(values = [], title = "") {
     remove = element("button", "Remove");
   remove.type = "button";
   remove.onclick = () => {
+    const next = row.nextElementSibling || row.previousElementSibling;
     row.remove();
     if (!entries.childElementCount) add();
+    (next || entries.firstElementChild).querySelector("input").focus();
     dirty();
   };
   row.append(
+    element("legend"),
     field(["Label", "label"], title),
     ...columns.map((col, i) => field(col, values[i])),
     remove,
@@ -81,10 +94,14 @@ function show() {
       );
       result.append(line);
     });
+    const current = describeInputs();
+    current.id = "currentInputs";
+    result.prepend(current);
     print.hidden = false;
     find("#pin").hidden = false;
   } catch (e) {
     error.textContent = e.message;
+    error.focus();
     result.textContent = "Check the highlighted message before continuing.";
   }
 }
@@ -99,7 +116,8 @@ find("#add").onclick = () => {
 };
 function replace(data) {
   if (
-    [...document.querySelectorAll("input")].some((i) => i.value) &&
+    (!find("#comparison").hidden ||
+      [...document.querySelectorAll("input")].some((i) => i.value)) &&
     !confirm("Replace all entries and remove any pinned plan?")
   )
     return false;
@@ -119,8 +137,7 @@ function clearPinned() {
   find("#snapshot").replaceChildren();
   find("#pin").textContent = "Pin for comparison";
 }
-find("#pin").onclick = () => {
-  const snapshot = find("#snapshot");
+function describeInputs() {
   const settingsText = read(find("#settings"))
     .map((v, i) => settings[i][0] + " = " + v)
     .join(" · ");
@@ -135,12 +152,21 @@ find("#pin").onclick = () => {
   });
   const list = element("ol");
   list.append(...inputs);
-  snapshot.replaceChildren(
-    element("p", settingsText),
-    list,
-    ...Array.from(result.children, (node) => node.cloneNode(true)),
+  const inputsBlock = element("div");
+  inputsBlock.append(element("p", settingsText), list);
+  return inputsBlock;
+}
+find("#pin").onclick = () => {
+  find("#snapshot").replaceChildren(
+    ...Array.from(result.children, (node) => {
+      const copy = node.cloneNode(true);
+      copy.removeAttribute("id");
+      return copy;
+    }),
   );
   find("#comparison").hidden = false;
   find("#pin").textContent = "Replace pinned plan";
 };
 find("#unpin").onclick = clearPinned;
+
+find("#boot").remove();

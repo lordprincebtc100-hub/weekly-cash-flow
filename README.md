@@ -18,7 +18,7 @@ Intended users are small business owners planning payments. Enter your opening c
 
 Open the app and select **Try example**. These are fictional inputs for checking the calculation. Cash drops from 1,200 to 650 and then 150. An extra 350 would keep the balance at 500 before the final recovery to 1,250.
 
-The release passes this example when the headline reads **350.00**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
+The example passes when the headline reads **350.00**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
 
 ### Compare two options
 
@@ -80,4 +80,8 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 
 ## Unconfirmed requirements
 
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This is a single-user starter for evaluation. Confirm these details and conduct user acceptance testing before an operational rollout.
+The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
+
+## Release and privacy
+
+Within-week timing can create shortfalls even when closing balances are positive. See the [deployment, data handling and recovery checklist](RELEASE.md).

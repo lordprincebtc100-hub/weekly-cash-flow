@@ -7,12 +7,17 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
     />
+    <meta name="referrer" content="no-referrer" />
     <title>Weekly Cash Flow</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <main>
+      <p id="boot" role="status">
+        Loading the calculator. If this message stays visible, enable JavaScript
+        and reload the page.
+      </p>
       <header>
         <b>◒　Weekly Cash Flow</b><span>Treasury　/　Business tools</span>
       </header>
@@ -23,7 +28,6 @@
         change hands.
       </p>
       <div class="layout">
-        <noscript>Enable JavaScript to calculate a plan.</noscript>
         <form autocomplete="off" novalidate>
           <div id="settings"></div>
           <hr />
@@ -35,7 +39,7 @@
             ><button type="button" id="sample">Try example</button
             ><button type="button" id="clear">Clear</button>
           </div>
-          <div role="alert"></div>
+          <div tabindex="-1" role="alert"></div>
         </form>
         <aside>
           <h2>Your plan</h2>
@@ -63,8 +67,9 @@
         </p>
       </details>
       <footer>
-        Calculations stay in this tab. Clear the form before leaving a shared
-        device. Keep a printed copy if needed.
+        Calculations stay in this tab. Check estimates before making decisions.
+        Avoid personal information. Printed copies and saved PDFs persist. Clear
+        the form before leaving a shared device. Keep a printed copy if needed.
       </footer>
     </main>
   </body>

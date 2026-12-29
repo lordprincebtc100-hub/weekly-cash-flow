@@ -24,6 +24,8 @@ const money = decimal;
 
 // Parse fixed precision fields from text to avoid floating point input rounding.
 function parse(value, [label, precision, min, max]) {
+  if (typeof value !== "string" && typeof value !== "number")
+    throw Error(label + " is required.");
   const text = String(value).trim();
   if (precision === "time") {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(text))
@@ -53,8 +55,12 @@ function parse(value, [label, precision, min, max]) {
 export function calculate(inputs, entries) {
   if (!Array.isArray(entries) || entries.length < 1 || entries.length > 50)
     throw Error("Include 1 to 50 rows.");
+  if (!Array.isArray(inputs) || inputs.length !== settings.length)
+    throw Error("Check the plan settings.");
   const [goal, second] = settings.map((field, i) => parse(inputs[i], field));
-  const rows = entries.map((row, i) => {
+  const rows = Array.from(entries, (row, i) => {
+    if (!Array.isArray(row) || row.length !== columns.length)
+      throw Error("Check fields in row " + (i + 1));
     try {
       return columns.map((field, j) => parse(row[j], field));
     } catch (e) {

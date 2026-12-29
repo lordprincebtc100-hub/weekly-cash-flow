@@ -186,3 +186,70 @@ aside button {
     overflow: visible;
   }
 }
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+footer {
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+button {
+  min-height: 44px;
+}
+@media (max-width: 480px) {
+  header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+fieldset {
+  min-inline-size: 0;
+}
+legend {
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: 6px;
+}
+input,
+textarea {
+  color: #182629;
+}
+input::placeholder {
+  color: #586369;
+  opacity: 1;
+}
+[role="alert"]:focus {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+#currentInputs {
+  display: none;
+}
+@media print {
+  form,
+  #comparison > p {
+    display: none;
+  }
+  #currentInputs {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  #currentInputs ol {
+    padding-left: 20px;
+  }
+  .layout {
+    display: block;
+  }
+  aside {
+    padding: 0;
+  }
+  section {
+    border-top: 1px solid #999;
+  }
+}
