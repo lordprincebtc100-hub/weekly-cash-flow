@@ -1,3 +1,4 @@
+import { stress, scenario, encode, decode } from "./plan.js";
 import { settings, columns, example, calculate } from "./engine.js";
 const find = (s) => document.querySelector(s);
 const entries = find("#entries"),
@@ -40,6 +41,7 @@ function dirty() {
     "Enter your details and select Calculate, or try the example.";
   error.textContent = "";
   print.hidden = true;
+  find("#save").hidden = true;
   find("#pin").hidden = true;
   find("#add").disabled = entries.childElementCount >= 50;
 }
@@ -94,10 +96,29 @@ function show() {
       );
       result.append(line);
     });
+    const alternative = element("section");
+    alternative.id = "scenario";
+    alternative.append(element("b", "What if?"), element("p", scenario));
+    try {
+      const [total, metric, changes, detail] = stress(read(find("#settings")), rows.map(r => r.slice(1)));
+      alternative.append(element("div", metric + " · " + total));
+      if (detail) alternative.append(element("small", detail));
+      const breakdown = element("details");
+      breakdown.append(element("summary", "Scenario breakdown"));
+      changes.forEach(([state, note, amount], i) => {
+        const name = rows[i][0].trim() || "Row " + (i + 1);
+        breakdown.append(element("p", [name, state, note, amount].join(" · ")));
+      });
+      alternative.append(breakdown);
+    } catch (e) {
+      alternative.append(element("small", "Scenario outside limits. " + e.message));
+    }
+    result.append(alternative);
     const current = describeInputs();
     current.id = "currentInputs";
     result.prepend(current);
     print.hidden = false;
+    find("#save").hidden = false;
     find("#pin").hidden = false;
   } catch (e) {
     error.textContent = e.message;
@@ -170,3 +191,28 @@ find("#pin").onclick = () => {
 find("#unpin").onclick = clearPinned;
 
 find("#boot").remove();
+
+find("#save").onclick = () => {
+  const rows = Array.from(entries.children, read);
+  const data = encode(read(find("#settings")), rows.map(r => r.slice(1)), rows.map(r => r[0]));
+  const link = element("a");
+  link.download = "weekly-cash-flow.json";
+  link.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+const picker = find("#file");
+find("#open").onclick = () => picker.click();
+picker.onchange = async () => {
+  const file = picker.files[0];
+  picker.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 65536) throw Error("Choose a file under 64 KiB.");
+    const data = decode(await file.text());
+    if (replace(data)) show();
+  } catch (e) {
+    error.textContent = e instanceof SyntaxError ? "Invalid JSON plan." : e.message;
+    error.focus();
+  }
+};

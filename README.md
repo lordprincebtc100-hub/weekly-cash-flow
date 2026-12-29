@@ -1,5 +1,9 @@
 # Weekly Cash Flow
 
+[Open calculator](https://weekly-cash-flow.humaneadage4096.chatgpt.site)
+
+**Scenario** · All receipts arrive one week late. Final receipts fall outside the forecast. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Forecast weekly cash balances, spot the first week below your reserve and see how much extra cash would cover the gap.
 
 Pin your forecast, then move a customer payment to a later week. Compare the two plans to see whether you can still cover upcoming bills.

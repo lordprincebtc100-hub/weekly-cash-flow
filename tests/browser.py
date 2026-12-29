@@ -37,6 +37,13 @@ def check(browser, directory):
             page.click(".primary")
             assert page.inner_text("[role=alert]")
             page.click("#sample")
+            page.wait_for_selector("#scenario")
+            with page.expect_download() as saved:
+                page.click("#save")
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.click("#clear")
+            page.set_input_files("#file", saved.value.path())
+            page.wait_for_selector("#scenario")
             page.click("#pin")
             original = page.inner_text("#snapshot strong")
             page.locator("#entries input").first.fill("A" * 45)
