@@ -18,7 +18,7 @@ With 500 cash and a 400 reserve, a 200 outflow creates a 100 gap. A later 300 in
 
 Intended users are small business owners planning payments. Enter your opening cash and the minimum you want to keep. Add weeks in order, including quiet weeks. Count money only when you expect it to change hands.
 
-**Features** — Track running balances, first shortfall and the largest reserve gap. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+**Features** — Track running balances, first shortfall and the largest opening/week-end reserve gap. Each week also shows a conservative possible low balance and reserve gap if all payments occur before all receipts. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Bank feeds, lending decisions and tax forecasts. No account, cloud sync or third-party integration.
 
@@ -62,7 +62,7 @@ The HTTPS host serves static files only. The DOM holds one editable plan plus an
 
 ## Failure handling
 
-Only opening and week-end balances are checked. A payment due before a receipt within a week could cause a temporary shortfall. Missing fields, negatives, unsupported precision and out-of-range inputs block calculation. Use a decimal point without grouping separators. Row labels may repeat and each entry counts separately. Removing the last row leaves a blank row. Replacing an edited plan asks for confirmation.
+The headline checks opening and week-end balances only. The separate possible timing gap is a conservative lower-bound calculation: starting cash for the week minus all expected payments, before any receipts. It shows the first possible timing shortfall and the maximum extra cash needed under that assumption. It is not a daily forecast or a recommendation to borrow. Verify individual payment and receipt dates. For example, opening cash 500, reserve 400, receipt 300 and payment 300 closes at 500 (headline gap 0) but may temporarily drop to 200, requiring an additional 200 to maintain the reserve if the payment is first. Missing fields, negatives, unsupported precision and out-of-range inputs block calculation. Use a decimal point without grouping separators. Row labels may repeat and each entry counts separately. Removing the last row leaves a blank row. Replacing an edited plan asks for confirmation.
 
 No runtime API calls means no API quota or retry loop. If a static asset fails, restore connectivity and reload before entering data. For host HTTP 429 responses, respect Retry-After and avoid repeated refreshes. A failed print can be retried while the plan is open. Unsaved work can be lost on navigation.
 
@@ -88,4 +88,4 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 
 ## Release and privacy
 
-Within-week timing can create shortfalls even when closing balances are positive. See the [deployment, data handling and recovery checklist](RELEASE.md).
+Review the possible timing gap alongside actual transaction dates; within-week timing can create shortfalls even when closing balances are positive. See the [deployment, data handling and recovery checklist](RELEASE.md).

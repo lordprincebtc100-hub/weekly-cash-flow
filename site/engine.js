@@ -69,23 +69,37 @@ export function calculate(inputs, entries) {
   });
   let balance = goal,
     low = goal,
-    first = goal < second ? "Opening balance" : "";
+    timingLow = goal,
+    first = goal < second ? "Opening balance" : "",
+    firstTiming = first;
   const lines = rows.map(([income, expense], i) => {
+    // With only weekly totals, all payments before receipts gives a
+    // conservative lower bound, not a prediction of the actual daily balance.
+    const beforeReceipts = balance - expense;
+    timingLow = Math.min(timingLow, beforeReceipts);
+    if (beforeReceipts < second && !firstTiming)
+      firstTiming = "Week " + (i + 1);
+    const timingGap = Math.max(0, second - beforeReceipts);
     balance += income - expense;
     low = Math.min(low, balance);
     if (balance < second && !first) first = "Week " + (i + 1);
     return [
-      balance < second ? "Below reserve" : "Reserve covered",
-      "Net change " + money(income - expense),
+      balance < second ? "Below reserve at week end" : "Reserve covered at week end",
+      "Net change " + money(income - expense) +
+        " · Possible pre-receipt low " + money(beforeReceipts) +
+        (timingGap ? " · Possible timing gap " + money(timingGap) : " · No timing gap"),
       money(balance),
     ];
   });
   return [
     money(Math.max(0, second - low)),
-    "Extra cash needed to maintain reserve",
+    "Extra cash needed at opening or week end",
     lines,
-    (first ? "First shortfall at " + first : "Reserve covered throughout") +
+    (first ? "First shortfall at " + first : "Reserve covered at opening and every week end") +
       " · Closing cash " +
-      money(balance),
+      money(balance) +
+      " · If all weekly payments precede receipts, possible reserve gap " +
+      money(Math.max(0, second - timingLow)) +
+      (firstTiming ? " (first possible shortfall at " + firstTiming + ")" : " (reserve still covered)"),
   ];
 }
