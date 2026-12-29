@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --accent: #155845;
+  margin: 0;
+  background: #f6f5f0;
+  color: #222c2a;
+  font: 16px/1.55 system-ui;
+}
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 24px 0;
+  color: var(--accent);
+  border-bottom: 1px solid #d4d7d0;
+}
+header b {
+  font-size: 20px;
+}
+header span,
+footer,
+small {
+  font-size: 14px;
+}
+h1 {
+  font: normal clamp(35px, 5vw, 61px) / 1.05 Georgia;
+  letter-spacing: -0.035em;
+  max-width: 24ch;
+  margin: 44px 0 16px;
+}
+p {
+  max-width: 72ch;
+}
+h2 {
+  font-size: 19px;
+  margin: 0 0 13px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin: 28px 0;
+}
+form,
+aside {
+  min-width: 0;
+  border-radius: 20px;
+  padding: clamp(17px, 3vw, 32px);
+  background: white;
+}
+aside {
+  background: var(--accent);
+  color: white;
+  overflow-wrap: anywhere;
+}
+strong {
+  display: block;
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 10px 0;
+}
+section {
+  border-top: 1px solid #ffffff60;
+  padding: 14px 0;
+  margin-top: 12px;
+}
+fieldset,
+#settings,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+}
+label {
+  flex: 1 1 115px;
+  font-size: 14px;
+  min-width: 0;
+}
+input,
+button {
+  border: 1px solid #bdc7c4;
+  border-radius: 9px;
+  padding: 11px;
+  background: white;
+  font: inherit;
+  color: var(--accent);
+}
+input {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 5px;
+}
+button,
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  background: #eee;
+}
+fieldset button {
+  border: 0;
+  font-size: 13px;
+}
+.actions {
+  margin: 22px 0 0;
+}
+.primary,
+.primary:hover {
+  background: var(--accent);
+  color: white;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 22px 0;
+}
+#print,
+[role="alert"]:not(:empty) {
+  margin-top: 18px;
+}
+[role="alert"] {
+  color: #9d1821;
+}
+details {
+  padding-bottom: 12px;
+}
+footer {
+  border-top: 1px solid #ddd;
+}
+@media (max-width: 780px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  fieldset {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 12px;
+  }
+}
+@media print {
+  button,
+  details,
+  footer {
+    display: none;
+  }
+  aside {
+    background: white;
+    color: black;
+  }
+  .layout {
+    display: block;
+  }
+  fieldset,
+  section {
+    break-inside: avoid;
+  }
+}
+aside button {
+  margin: 12px 4px 0 0;
+}
+#snapshot ol {
+  padding-left: 20px;
+  font-size: 14px;
+}
+@media print {
+  section {
+    break-inside: avoid;
+  }
+  aside {
+    overflow: visible;
+  }
+}

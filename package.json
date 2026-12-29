@@ -1,0 +1,12 @@
+{
+  "name": "weekly-cash-flow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Forecast weekly cash balances, spot the first week below your reserve and see how much extra cash would cover the gap."
+}
