@@ -43,3 +43,9 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Recovery after a shortfall", () => {
+  const report = calculate([500, 400], [[0, 200], [300, 0]]);
+  assert.equal(report[0], "100.00");
+  assert.match(report[3], /Week 1.*600.00/);
+});

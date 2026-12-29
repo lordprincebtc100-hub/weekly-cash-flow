@@ -1,10 +1,14 @@
 # Weekly Cash Flow
 
-## Project description
-
 Forecast weekly cash balances, spot the first week below your reserve and see how much extra cash would cover the gap.
 
 Pin your forecast, then move a customer payment to a later week. Compare the two plans to see whether you can still cover upcoming bills.
+
+## Recovery after a shortfall
+
+With 500 cash and a 400 reserve, a 200 outflow creates a 100 gap. A later 300 inflow restores cash but cannot erase the earlier shortfall.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Related work: Invoice Aging Report](https://github.com/lordprincebtc100-hub/invoice-aging-report) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## How to use it
 
@@ -77,10 +81,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 
